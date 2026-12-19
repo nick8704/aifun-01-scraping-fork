@@ -61,7 +61,7 @@ def extract_first_sentence(soup):
         text = p.get_text().strip()
         
         if text:
-            cleaned_text = re.sub(r'\[\d\]', '', text)
+            cleaned_text = re.sub(r'\[\d+\]', '', text)
             sentences = re.split(r'(?<=[.!?])\s', cleaned_text)
             
             if sentences:

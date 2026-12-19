@@ -29,6 +29,19 @@ def summarize_weather_data(data):
     """
     
     total_days = len(data)
+    if total_days == 0:
+        return {
+            "average_max_temp": 0.0,
+            "average_min_temp": 0.0,
+            "total_precipitation": 0.0,
+            "average_wind_speed": 0.0,
+            "average_humidity": 0.0,
+            "hot_days": 0,
+            "windy_days": 0,
+            "rainy_days": 0,
+            "total_days": 0
+        }
+        
     sum_max_temp = 0.0
     sum_min_temp = 0.0
     total_precipitation = 0.0
@@ -59,19 +72,13 @@ def summarize_weather_data(data):
             windy_days_count += 1
         if precipitation > 0.0 or "rain" in description:
             rainy_days_count += 1
-            
-        avg_max_temp = round(sum_max_temp / total_days, 2)
-        avg_min_temp = round(sum_min_temp / total_days, 2)
-        avg_wind_speed = round(sum_wind_speed / total_days, 2)
-        avg_humidity = round(sum_humidity / total_days, 2)
-        total_precipitation = round(total_precipitation, 2)
 
     return {
-        "average_max_temp": avg_max_temp,
-        "average_min_temp": avg_min_temp,
-        "total_precipitation": total_precipitation,
-        "average_wind_speed": avg_wind_speed,
-        "average_humidity": avg_humidity,
+        "average_max_temp": round(sum_max_temp / total_days, 2),
+        "average_min_temp": round(sum_min_temp / total_days, 2),
+        "total_precipitation": round(total_precipitation, 2),
+        "average_wind_speed": round(sum_wind_speed / total_days, 2),
+        "average_humidity": round(sum_humidity / total_days, 2),
         "hot_days": hot_days_count,
         "windy_days": windy_days_count,
         "rainy_days": rainy_days_count,

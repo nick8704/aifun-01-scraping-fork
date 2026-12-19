@@ -61,6 +61,7 @@ def test_generate_daily_report():
     # Mock analysis data
     analysis = {
         "date": "2024-08-18",
+        "max_temp": 10.0,
         "is_hot_day": True,
         "temperature_swing": 10.0,
         "is_windy_day": True,

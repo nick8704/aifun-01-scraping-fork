@@ -77,16 +77,15 @@ def generate_daily_report(analysis):
     """
     
     description = analysis.get('description') or analysis.get('weather_description', '')
-    max_temp = (
-        analysis.get('max_temp') 
-        if analysis.get('max_temp') is not None 
-        else analysis.get('max_temperature', analysis.get('temperature_swing', ''))
-    )
+    max_temp = analysis.get('max_temp') 
+    if max_temp is None:
+        max_temp = analysis.get('max_temperature')
+    max_temp_str = '' if max_temp is None else str(max_temp)
     
     lines = [
         f"Date: {analysis.get('date')}",
         f"Weather: {description}",
-        f"Temperature: Max {max_temp}°C"
+        f"Temperature: Max {max_temp_str}°C"
     ]
     
     if analysis.get('is_hot_day'):
@@ -97,6 +96,13 @@ def generate_daily_report(analysis):
         
     if analysis.get('is_uncomfortable_day'):
         lines.append("The humidity made the day uncomfortable.")
+        
+    if analysis.get('is_significant_swing'):
+       swing = analysis.get('temperature_swing')
+       if swing is None:
+           lines.append(f"There was a significant temperature swing ({swing}°C).")
+       else:
+           lines.append("There was a significant temperature swing.")
         
     if analysis.get('is_rainy_day'):
         lines.append("It was a rainy day.")
